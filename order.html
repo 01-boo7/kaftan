@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Your Order | Kaftan Elégance</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="hero" style="padding: 2rem 0; background-color: var(--secondary-color);">
+        <div class="container">
+            <h1 data-i18n="checkout_title">Checkout</h1>
+            <p data-i18n="checkout_desc">Complete your order securely via Cash on Delivery.</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <div class="order-form-container">
+                <div id="order-summary-container" class="order-summary">
+                    <h3 data-i18n="order_summary">Order Summary</h3>
+                    <div id="summary-content" data-i18n="loading">Loading order details...</div>
+                </div>
+
+                <form id="order-form">
+                    <div class="form-group">
+                        <label for="fullname" data-i18n="full_name">Full Name *</label>
+                        <input type="text" id="fullname" required placeholder="Enter your full name"
+                            data-i18n="full_name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone" data-i18n="phone">Phone Number *</label>
+                        <input type="tel" id="phone" required placeholder="0555..." pattern="[0-9]{10}"
+                            data-i18n="phone">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wilaya" data-i18n="wilaya">Wilaya *</label>
+                        <select id="wilaya" required>
+                            <option value="" data-i18n="select_wilaya">Select your Wilaya</option>
+                            <option value="Adrar">01 - Adrar</option>
+                            <option value="Chlef">02 - Chlef</option>
+                            <option value="Laghouat">03 - Laghouat</option>
+                            <option value="Oum El Bouaghi">04 - Oum El Bouaghi</option>
+                            <option value="Batna">05 - Batna</option>
+                            <option value="Béjaïa">06 - Béjaïa</option>
+                            <option value="Biskra">07 - Biskra</option>
+                            <option value="Béchar">08 - Béchar</option>
+                            <option value="Blida">09 - Blida</option>
+                            <option value="Bouira">10 - Bouira</option>
+                            <option value="Tamanrasset">11 - Tamanrasset</option>
+                            <option value="Tébessa">12 - Tébessa</option>
+                            <option value="Tlemcen">13 - Tlemcen</option>
+                            <option value="Tiaret">14 - Tiaret</option>
+                            <option value="Tizi Ouzou">15 - Tizi Ouzou</option>
+                            <option value="Algiers">16 - Algiers</option>
+                            <option value="Djelfa">17 - Djelfa</option>
+                            <option value="Jijel">18 - Jijel</option>
+                            <option value="Sétif">19 - Sétif</option>
+                            <option value="Saïda">20 - Saïda</option>
+                            <option value="Skikda">21 - Skikda</option>
+                            <option value="Sidi Bel Abbès">22 - Sidi Bel Abbès</option>
+                            <option value="Annaba">23 - Annaba</option>
+                            <option value="Guelma">24 - Guelma</option>
+                            <option value="Constantine">25 - Constantine</option>
+                            <option value="Médéa">26 - Médéa</option>
+                            <option value="Mostaganem">27 - Mostaganem</option>
+                            <option value="M'Sila">28 - M'Sila</option>
+                            <option value="Mascara">29 - Mascara</option>
+                            <option value="Ouargla">30 - Ouargla</option>
+                            <option value="Oran">31 - Oran</option>
+                            <option value="El Bayadh">32 - El Bayadh</option>
+                            <option value="Illizi">33 - Illizi</option>
+                            <option value="Bordj Bou Arréridj">34 - Bordj Bou Arréridj</option>
+                            <option value="Boumerdès">35 - Boumerdès</option>
+                            <option value="El Tarf">36 - El Tarf</option>
+                            <option value="Tindouf">37 - Tindouf</option>
+                            <option value="Tissemsilt">38 - Tissemsilt</option>
+                            <option value="El Oued">39 - El Oued</option>
+                            <option value="Khenchela">40 - Khenchela</option>
+                            <option value="Souk Ahras">41 - Souk Ahras</option>
+                            <option value="Tipaza">42 - Tipaza</option>
+                            <option value="Mila">43 - Mila</option>
+                            <option value="Aïn Defla">44 - Aïn Defla</option>
+                            <option value="Naâma">45 - Naâma</option>
+                            <option value="Aïn Témouchent">46 - Aïn Témouchent</option>
+                            <option value="Ghardaïa">47 - Ghardaïa</option>
+                            <option value="Relizane">48 - Relizane</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address" data-i18n="address">Full Address *</label>
+                        <textarea id="address" rows="3" required placeholder="Street name, building number, etc."
+                            data-i18n="address"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn" style="width: 100%;" data-i18n="confirm_order">Confirm Order
+                        (COD)</button>
+                </form>
+
+                <div id="success-message" style="display: none; text-align: center; padding: 2rem;">
+                    <i class="fas fa-check-circle" style="font-size: 4rem; color: green; margin-bottom: 1rem;"></i>
+                    <h3 data-i18n="order_success_title">Order Completed Successfully!</h3>
+                    <p data-i18n="order_success_desc">Thank you for your order. We will call you shortly to confirm
+                        delivery details.</p>
+                    <a href="index.html" class="btn" style="margin-top: 1.5rem;" data-i18n="return_home">Return to
+                        Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/main.js"></script>
+    <script src="js/order.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Kaftan Elégance</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Kaftan Admin</h2>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="products">
+                    <i class="fas fa-tshirt"></i> Products
+                </a>
+                <a href="#" class="nav-item" data-tab="orders">
+                    <i class="fas fa-shopping-bag"></i> Orders
+                </a>
+                <a href="index.html" class="nav-item back-home">
+                    <i class="fas fa-home"></i> Back to Store
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Products Section -->
+            <section id="products-section" class="tab-content active">
+                <div class="section-header">
+                    <h1>Product Management</h1>
+                    <button class="btn-primary" onclick="openAddProductModal()">
+                        <i class="fas fa-plus"></i> Add New Product
+                    </button>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="tab-content">
+                <div class="section-header">
+                    <h1>Order Management</h1>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Product</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-table-body">
+                            <!-- Orders will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Add/Edit Product Modal -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProductModal()">&times;</span>
+            <h2 id="modal-title">Add New Product</h2>
+            <form id="product-form">
+                <input type="hidden" id="product-id">
+
+                <div class="form-group">
+                    <label>Name (English)</label>
+                    <input type="text" id="name-en" required>
+                </div>
+                <div class="form-group">
+                    <label>Name (French)</label>
+                    <input type="text" id="name-fr">
+                </div>
+                <div class="form-group">
+                    <label>Name (Arabic)</label>
+                    <input type="text" id="name-ar" dir="rtl">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="category" required>
+                            <option value="Kaftan">Kaftan</option>
+                            <option value="Dresses">Dresses</option>
+                            <option value="Traditional">Traditional</option>
+                            <option value="Accessories">Accessories</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Price (DZD)</label>
+                        <input type="number" id="price" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Image URL (or local path)</label>
+                    <input type="text" id="image-url" required placeholder="assets/images/...">
+                </div>
+
+                <div class="form-group">
+                    <label>Description (English)</label>
+                    <textarea id="desc-en" rows="2"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Featured?</label>
+                    <input type="checkbox" id="featured">
+                </div>
+
+                <button type="submit" class="btn-primary">Save Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">Action Successful</div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
